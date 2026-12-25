@@ -1,1 +1,11 @@
+{
+  "name": "HP Police Constable Mock Tests",
+  "short_name": "HP Police Mock",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f2942",
+  "theme_color": "#0f2942",
+  "icons": []
+}
 
