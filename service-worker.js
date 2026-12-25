@@ -1,4 +1,4 @@
-const CACHE_NAME = "hp-police-fresh-v6";
+const CACHE_NAME = "hp-police-fresh-v7";
 const FILES = [
   "./",
   "./index.html",
@@ -6,7 +6,9 @@ const FILES = [
   "./app.js",
   "./questions.js",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (e) => {
