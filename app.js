@@ -28,15 +28,17 @@ function formatTime(sec) {
 
 function saveState() {
   if (!storageKey) return;
-  localStorage.setItem(storageKey, JSON.stringify({ idx, answers, timeLeft }));
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ idx, answers, timeLeft }));
+  } catch (_) {}
 }
 
 function showMocks() {
   clearInterval(timerId);
   storageKey = null;
-  timerEl.textContent = formatTime(DURATION);
+  if (timerEl) timerEl.textContent = formatTime(DURATION);
 
-  const bank = Array.isArray(questionBank) ? questionBank : [];
+  const bank = typeof questionBank !== "undefined" && Array.isArray(questionBank) ? questionBank : [];
   contentEl.innerHTML = `
     <h2>50 Mock Tests</h2>
     <p>Bank loaded: ${bank.length} / ${TOTAL_TESTS * Q_PER_TEST} questions</p>
@@ -48,6 +50,7 @@ function showMocks() {
     const start = (t - 1) * Q_PER_TEST;
     const slice = bank.slice(start, start + Q_PER_TEST);
     const btn = document.createElement("button");
+    btn.type = "button";
 
     let savedScore = null;
     try {
@@ -62,12 +65,12 @@ function showMocks() {
 
     if (savedScore) btn.classList.add("done");
     btn.disabled = slice.length === 0;
-    btn.onclick = () => {
+    btn.addEventListener("click", () => {
       activeQs = slice;
       modeLabel = `Mock Test ${t}`;
       storageKey = `hp_mock_${t}`;
       startSession(true);
-    };
+    });
     grid.appendChild(btn);
   }
 }
@@ -75,14 +78,15 @@ function showMocks() {
 function showSubjects() {
   clearInterval(timerId);
   storageKey = null;
-  timerEl.textContent = "Practice";
+  if (timerEl) timerEl.textContent = "Practice";
 
   contentEl.innerHTML = `<h2>Subject Practice</h2><div class="grid" id="subj-grid"></div>`;
   const grid = document.getElementById("subj-grid");
   Object.keys(syllabus).forEach((subj) => {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.textContent = subj;
-    btn.onclick = () => showTopics(subj);
+    btn.addEventListener("click", () => showTopics(subj));
     grid.appendChild(btn);
   });
 }
@@ -92,17 +96,19 @@ function showTopics(subj) {
   const grid = document.getElementById("topic-grid");
   syllabus[subj].forEach((topic) => {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.textContent = topic;
-    btn.onclick = () => {
-      activeQs = (questionBank || []).filter((q) => q.subject === subj && q.topic === topic);
+    btn.addEventListener("click", () => {
+      const bank = typeof questionBank !== "undefined" && Array.isArray(questionBank) ? questionBank : [];
+      activeQs = bank.filter((q) => q.subject === subj && q.topic === topic);
       if (!activeQs.length) {
-        alert("No questions for this topic yet.");
+        contentEl.insertAdjacentHTML("beforeend", `<p>No questions for this topic yet.</p>`);
         return;
       }
       modeLabel = topic;
       storageKey = null;
       startSession(false);
-    };
+    });
     grid.appendChild(btn);
   });
 }
@@ -124,11 +130,11 @@ function startSession(isMock) {
     } catch (_) {}
   }
 
-  timerEl.textContent = isMock ? formatTime(timeLeft) : "Practice";
+  if (timerEl) timerEl.textContent = isMock ? formatTime(timeLeft) : "Practice";
   if (isMock) {
     timerId = setInterval(() => {
       timeLeft--;
-      timerEl.textContent = formatTime(timeLeft);
+      if (timerEl) timerEl.textContent = formatTime(timeLeft);
       saveState();
       if (timeLeft <= 0) submitTest(true);
     }, 1000);
@@ -160,7 +166,11 @@ function renderQuestion() {
     b.type = "button";
     b.className = `option-btn ${answers[idx] === i ? "selected" : ""}`;
     b.textContent = `${lbl}. ${q.options[i]}`;
-    b.onclick = () => { answers[idx] = i; saveState(); renderQuestion(); };
+    b.addEventListener("click", () => {
+      answers[idx] = i;
+      saveState();
+      renderQuestion();
+    });
     optsEl.appendChild(b);
   });
 
@@ -170,20 +180,36 @@ function renderQuestion() {
     p.type = "button";
     p.className = `pal-btn ${answers[i] !== null ? "done" : ""} ${i === idx ? "active" : ""}`;
     p.textContent = String(i + 1);
-    p.onclick = () => { idx = i; saveState(); renderQuestion(); };
+    p.addEventListener("click", () => {
+      idx = i;
+      saveState();
+      renderQuestion();
+    });
     palEl.appendChild(p);
   });
 
-  document.getElementById("prev").onclick = () => { if (idx > 0) { idx--; saveState(); renderQuestion(); } };
-  document.getElementById("next").onclick = () => { if (idx < activeQs.length - 1) { idx++; saveState(); renderQuestion(); } };
-  document.getElementById("skip").onclick = () => { idx = (idx + 1) % activeQs.length; saveState(); renderQuestion(); };
-  document.getElementById("submit").onclick = () => submitTest(false);
+  document.getElementById("prev").addEventListener("click", () => {
+    if (idx > 0) { idx--; saveState(); renderQuestion(); }
+  });
+  document.getElementById("next").addEventListener("click", () => {
+    if (idx < activeQs.length - 1) { idx++; saveState(); renderQuestion(); }
+  });
+  document.getElementById("skip").addEventListener("click", () => {
+    idx = (idx + 1) % activeQs.length;
+    saveState();
+    renderQuestion();
+  });
+  document.getElementById("submit").addEventListener("click", () => submitTest(false));
 }
 
 function submitTest(auto) {
-  if (!auto && !confirm(`Submit ${modeLabel}? Unanswered: ${answers.filter((a) => a === null).length}`)) return;
+  const unanswered = answers.filter((a) => a === null).length;
+  if (!auto && unanswered > 0 && !confirm(`Submit ${modeLabel}? Unanswered: ${unanswered}`)) return;
+
   clearInterval(timerId);
-  if (storageKey) localStorage.removeItem(storageKey);
+  if (storageKey) {
+    try { localStorage.removeItem(storageKey); } catch (_) {}
+  }
 
   let score = 0, correct = 0, wrong = 0;
   activeQs.forEach((q, i) => {
@@ -193,17 +219,19 @@ function submitTest(auto) {
   });
 
   const unattempted = activeQs.length - correct - wrong;
-  const pct = ((score / activeQs.length) * 100).toFixed(2);
+  const pct = activeQs.length ? ((score / activeQs.length) * 100).toFixed(2) : "0.00";
 
   if (storageKey) {
-    localStorage.setItem(
-      `${storageKey}_score`,
-      JSON.stringify({
-        score: Number(score.toFixed(2)),
-        total: activeQs.length,
-        pct
-      })
-    );
+    try {
+      localStorage.setItem(
+        `${storageKey}_score`,
+        JSON.stringify({
+          score: Number(score.toFixed(2)),
+          total: activeQs.length,
+          pct
+        })
+      );
+    } catch (_) {}
   }
 
   contentEl.innerHTML = `
@@ -213,21 +241,24 @@ function submitTest(auto) {
     <div class="controls">
       <button type="button" class="primary" id="rev-btn">Review Answers</button>
       ${storageKey ? `<button type="button" id="reset-score">Clear Saved Score</button>` : ""}
-      <button type="button" onclick="showMocks()">All Mock Tests</button>
+      <button type="button" id="all-mocks-btn">All Mock Tests</button>
     </div>
   `;
-  document.getElementById("rev-btn").onclick = renderReview;
+
+  document.getElementById("rev-btn").addEventListener("click", renderReview);
+  document.getElementById("all-mocks-btn").addEventListener("click", showMocks);
+
   const resetBtn = document.getElementById("reset-score");
   if (resetBtn) {
-    resetBtn.onclick = () => {
-      localStorage.removeItem(`${storageKey}_score`);
+    resetBtn.addEventListener("click", () => {
+      try { localStorage.removeItem(`${storageKey}_score`); } catch (_) {}
       showMocks();
-    };
+    });
   }
 }
 
 function renderReview() {
-  contentEl.innerHTML = `<h2>Review — ${modeLabel}</h2><div id="rev-list"></div><button type="button" onclick="showMocks()">Back to Tests</button>`;
+  contentEl.innerHTML = `<h2>Review — ${modeLabel}</h2><div id="rev-list"></div><button type="button" id="back-mocks-btn">Back to Tests</button>`;
   const list = document.getElementById("rev-list");
 
   activeQs.forEach((q, i) => {
@@ -243,10 +274,12 @@ function renderReview() {
     `;
     list.appendChild(div);
   });
+
+  document.getElementById("back-mocks-btn").addEventListener("click", showMocks);
 }
 
-document.getElementById("btn-mocks").onclick = showMocks;
-document.getElementById("btn-subjects").onclick = showSubjects;
+document.getElementById("btn-mocks").addEventListener("click", showMocks);
+document.getElementById("btn-subjects").addEventListener("click", showSubjects);
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
