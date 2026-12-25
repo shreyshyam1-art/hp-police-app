@@ -172,6 +172,16 @@ function submitTest(auto) {
   if (!auto && !confirm(`Submit ${modeLabel}? Unanswered: ${answers.filter((a) => a === null).length}`)) return;
   clearInterval(timerId);
   if (storageKey) localStorage.removeItem(storageKey);
+if (storageKey) {
+  localStorage.setItem(
+    `${storageKey}_score`,
+    JSON.stringify({
+      score: Number(score.toFixed(2)),
+      total: activeQs.length,
+      pct
+    })
+  );
+}
 
   let score = 0, correct = 0, wrong = 0;
   activeQs.forEach((q, i) => {
