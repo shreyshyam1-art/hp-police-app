@@ -1,4 +1,4 @@
-const CACHE_NAME = "hp-police-fresh-v9";
+const CACHE_NAME = "hp-police-fresh-v10";
 const FILES = [
   "./",
   "./index.html",
