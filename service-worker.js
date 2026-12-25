@@ -1,11 +1,12 @@
-const CACHE_NAME = "hp-police-fresh-v5";
+const CACHE_NAME = "hp-police-fresh-v6";
 const FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./questions.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon.svg"
 ];
 
 self.addEventListener("install", (e) => {
@@ -25,4 +26,3 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   e.respondWith(caches.match(e.request).then((res) => res || fetch(e.request)));
 });
-
