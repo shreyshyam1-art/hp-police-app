@@ -304,3 +304,21 @@ const customTests = {
   3: mockTest3
 };
 
+const questionBank = Array.from({ length: MOCK_COUNT * PER_TEST }, (_, idx) => {
+  const testNum = Math.floor(idx / PER_TEST) + 1;
+  const qIdx = idx % PER_TEST;
+  if (customTests[testNum] && customTests[testNum][qIdx]) {
+    const q = customTests[testNum][qIdx];
+    return { ...q, options: [...q.options] };
+  }
+  const base = seedTest1[qIdx];
+  return {
+    subject: base.subject,
+    topic: base.topic,
+    question: `[Test ${testNum}] ${base.question}`,
+    options: base.options.map((opt, i) => (i === base.answer ? `${opt} (Set ${testNum})` : opt)),
+    answer: base.answer,
+    explanation: `${base.explanation} (Mock Test ${testNum})`
+  };
+});
+
