@@ -400,11 +400,114 @@ const mockTest4 = [
   {subject:"Reasoning",topic:"Visual Memory",question:"Choose the odd one out.",options:["Circle","Oval","Sphere","Triangle"],answer:2,explanation:"Sphere is 3D; Circle, Oval, and Triangle are 2D."}
 ];
 
+const mockTest5 = [
+  // MATHEMATICS — 20 QUESTIONS
+  {subject:"Mathematics",topic:"Percentage",question:"What percentage of 450 is 90?",options:["15%","20%","25%","30%"],answer:1,explanation:"(90 / 450) × 100 = 20%."},
+  {subject:"Mathematics",topic:"Percentage",question:"If a number is reduced by 25%, it becomes 225. Find the original number.",options:["275","300","325","350"],answer:1,explanation:"75% of x = 225 => x = 225 / 0.75 = 300."},
+  {subject:"Mathematics",topic:"Profit and Loss",question:"A mobile phone bought for Rs 8,000 is sold for Rs 7,200. Find the loss percentage.",options:["8%","10%","12%","15%"],answer:1,explanation:"Loss = 800. (800 / 8000) × 100 = 10%."},
+  {subject:"Mathematics",topic:"Profit and Loss",question:"An article is marked at Rs 1,200 and sold at Rs 1,020. Find the discount percentage.",options:["12%","15%","18%","20%"],answer:1,explanation:"Discount = 180. (180 / 1200) × 100 = 15%."},
+  {subject:"Mathematics",topic:"Fractions and Decimals",question:"Simplify: 3/5 × 10/9.",options:["1/3","2/3","3/4","5/6"],answer:1,explanation:"30 / 45 = 2/3."},
+  {subject:"Mathematics",topic:"Fractions and Decimals",question:"What is the value of 1.25 + 0.75 × 2?",options:["2.5","2.75","3.0","4.0"],answer:1,explanation:"By BODMAS: 0.75 × 2 = 1.5; 1.25 + 1.5 = 2.75."},
+  {subject:"Mathematics",topic:"Time and Distance",question:"Convert 90 km/h into m/s.",options:["20 m/s","22 m/s","25 m/s","30 m/s"],answer:2,explanation:"90 × (5/18) = 25 m/s."},
+  {subject:"Mathematics",topic:"Time and Distance",question:"A man covers 15 km in 2 hours 30 minutes. Find his speed.",options:["5 km/h","6 km/h","7 km/h","7.5 km/h"],answer:1,explanation:"2 hr 30 min = 2.5 hr. Speed = 15 / 2.5 = 6 km/h."},
+  {subject:"Mathematics",topic:"Time and Distance",question:"A train 120 m long crosses a 180 m bridge in 15 seconds. Find its speed in m/s.",options:["15 m/s","18 m/s","20 m/s","25 m/s"],answer:2,explanation:"Total distance = 300 m. Speed = 300 / 15 = 20 m/s."},
+  {subject:"Mathematics",topic:"Mensuration",question:"Find the area of a square whose perimeter is 40 cm.",options:["80 cm^2","100 cm^2","120 cm^2","160 cm^2"],answer:1,explanation:"Side = 40 / 4 = 10 cm. Area = 10^2 = 100 cm^2."},
+  {subject:"Mathematics",topic:"Mensuration",question:"Find the perimeter of a semicircle of radius 7 cm (including diameter). (pi = 22/7)",options:["22 cm","29 cm","36 cm","44 cm"],answer:2,explanation:"pi×r + 2r = 22 + 14 = 36 cm."},
+  {subject:"Mathematics",topic:"Mensuration",question:"Find the volume of a cylinder of radius 7 cm and height 10 cm. (pi = 22/7)",options:["1,440 cm^3","1,540 cm^3","1,640 cm^3","1,740 cm^3"],answer:1,explanation:"(22/7) × 7 × 7 × 10 = 1,540 cm^3."},
+  {subject:"Mathematics",topic:"Triangles",question:"The sum of the exterior angles of any triangle is:",options:["180°","270°","360°","540°"],answer:2,explanation:"Sum of exterior angles of any polygon is 360°."},
+  {subject:"Mathematics",topic:"Triangles",question:"In a right-angled triangle, if one acute angle is 35°, find the other acute angle.",options:["45°","55°","65°","75°"],answer:1,explanation:"90° - 35° = 55°."},
+  {subject:"Mathematics",topic:"Statistics",question:"Find the average of the first four prime numbers.",options:["4.0","4.25","4.5","5.0"],answer:1,explanation:"Primes: 2, 3, 5, 7. Sum = 17. Average = 17 / 4 = 4.25."},
+  {subject:"Mathematics",topic:"Statistics",question:"If the average of 4 numbers is 20 and three of them are 15, 22, and 25, find the fourth number.",options:["16","18","20","22"],answer:1,explanation:"Total = 80. Fourth = 80 - (15 + 22 + 25) = 18."},
+  {subject:"Mathematics",topic:"Probability",question:"A coin is tossed once. What is the probability of getting a tail?",options:["0","1/4","1/2","1"],answer:2,explanation:"Two equally likely outcomes (H, T) => 1/2."},
+  {subject:"Mathematics",topic:"Probability",question:"What is the probability of getting a number greater than 4 when a die is rolled?",options:["1/6","1/3","1/2","2/3"],answer:1,explanation:"Favourable: 5, 6 => 2/6 = 1/3."},
+  {subject:"Mathematics",topic:"Percentage",question:"A town's population is 10,000. If it increases by 5% annually, what will it be after 1 year?",options:["10,250","10,500","10,750","11,000"],answer:1,explanation:"10000 + 5% of 10000 = 10,500."},
+  {subject:"Mathematics",topic:"Profit and Loss",question:"A pen is bought for Rs 40 and sold for Rs 50. Find the gain percentage.",options:["20%","25%","30%","35%"],answer:1,explanation:"Gain = 10. (10 / 40) × 100 = 25%."},
+
+  // ENGLISH — 20 QUESTIONS
+  {subject:"English",topic:"Tenses",question:"The earth _____ around the sun.",options:["revolve","revolves","revolving","revolved"],answer:1,explanation:"Scientific facts use the simple present tense."},
+  {subject:"English",topic:"Tenses",question:"He _____ his leg while playing football yesterday.",options:["break","breaks","broke","has broken"],answer:2,explanation:"'yesterday' requires the simple past tense 'broke'."},
+  {subject:"English",topic:"Tenses",question:"She _____ cooking when the doorbell rang.",options:["is","was","has been","will be"],answer:1,explanation:"Past continuous pairs with a simple past interruption."},
+  {subject:"English",topic:"Direct and Indirect Speech",question:"He said, 'I will visit Shimla soon.'",options:["He said he will visit Shimla soon.","He said that he would visit Shimla soon.","He told he would visit Shimla.","He said I would visit Shimla soon."],answer:1,explanation:"'will' changes to 'would' in indirect speech."},
+  {subject:"English",topic:"Direct and Indirect Speech",question:"The captain said, 'Bravo! You played well.'",options:["The captain said bravo you played well.","The captain applauded them, saying they had played well.","The captain asked them to play well.","The captain told them bravo played well."],answer:1,explanation:"Exclamatory praise uses 'applauded' + past perfect."},
+  {subject:"English",topic:"Change of Voice",question:"The teacher praised the student.",options:["The student is praised.","The student was praised by the teacher.","The student has been praised.","The student had praised."],answer:1,explanation:"Simple past passive: was/were + V3."},
+  {subject:"English",topic:"Change of Voice",question:"She is singing a song.",options:["A song is sung by her.","A song is being sung by her.","A song was being sung by her.","A song has been sung by her."],answer:1,explanation:"Present continuous passive: is/am/are being + V3."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["He is elder than me.","He is older than me.","He is elder to me.","Both B and C"],answer:3,explanation:"'older than' and 'elder to' are both grammatically acceptable."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["The scissor is sharp.","The scissors is sharp.","The scissors are sharp.","A scissors are sharp."],answer:2,explanation:"'Scissors' is always plural and takes a plural verb."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["He died from cancer.","He died of cancer.","He died with cancer.","He died by cancer."],answer:1,explanation:"Use 'die of' for diseases."},
+  {subject:"English",topic:"Articles and Determiners",question:"She plays _____ piano beautifully.",options:["a","an","the","no article"],answer:2,explanation:"Musical instruments take 'the' when talking about playing them."},
+  {subject:"English",topic:"Articles and Determiners",question:"I saw _____ one-eyed man on the road.",options:["a","an","the","no article"],answer:0,explanation:"'one' starts with a 'w' consonant sound, so 'a'."},
+  {subject:"English",topic:"Parts of Speech",question:"In 'An honest man is respected', 'honest' is a/an:",options:["Noun","Adjective","Adverb","Verb"],answer:1,explanation:"Describes the noun 'man'."},
+  {subject:"English",topic:"Parts of Speech",question:"In 'She stayed because it rained', 'because' is a/an:",options:["Preposition","Conjunction","Interjection","Adverb"],answer:1,explanation:"Connects two clauses as a subordinating conjunction."},
+  {subject:"English",topic:"Parts of Speech",question:"Identify the pronoun in: 'They finished their work.'",options:["finished","their","work","both they and their"],answer:3,explanation:"'They' is a personal pronoun and 'their' is a possessive determiner/pronoun."},
+  {subject:"English",topic:"Tenses",question:"We _____ in this city since 2018.",options:["live","lived","have lived","will live"],answer:2,explanation:"Present perfect with 'since' + starting year."},
+  {subject:"English",topic:"Direct and Indirect Speech",question:"He said to his friend, 'Let us go for a walk.'",options:["He proposed to his friend that they should go for a walk.","He ordered his friend go for a walk.","He asked his friend let us walk.","He told his friend going for a walk."],answer:0,explanation:"'Let us' suggestions use 'proposed/suggested + that + they should'."},
+  {subject:"English",topic:"Change of Voice",question:"Close the window.",options:["The window is closed.","Let the window be closed.","The window closed.","You are closed the window."],answer:1,explanation:"Imperative passive: Let + object + be + V3."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["Every boy and girl were ready.","Every boy and girl was ready.","Every boys and girls were ready.","Every boy and girl are ready."],answer:1,explanation:"'Every' makes the compound subject singular."},
+  {subject:"English",topic:"Articles and Determiners",question:"We have _____ time left, so hurry up.",options:["few","a few","little","many"],answer:2,explanation:"'time' is uncountable; 'little' means almost none."},
+
+  // HINDI — 20 QUESTIONS
+  {subject:"Hindi",topic:"पर्यायवाची शब्द",question:"'हवा' का पर्यायवाची शब्द नहीं है:",options:["वायु","पवन","अनिल","अनल"],answer:3,explanation:"'अनल' आग का पर्यायवाची है।"},
+  {subject:"Hindi",topic:"पर्यायवाची शब्द",question:"'फूल' का पर्यायवाची है:",options:["पुष्प","तरु","पात","लता"],answer:0,explanation:"पुष्प, सुमन, कुसुम फूल के पर्यायवाची हैं।"},
+  {subject:"Hindi",topic:"पर्यायवाची शब्द",question:"'समुद्र' का पर्यायवाची शब्द है:",options:["सागर","सरिता","तड़ाग","झील"],answer:0,explanation:"सागर, जलधि, रत्नाकर समुद्र के पर्यायवाची हैं।"},
+  {subject:"Hindi",topic:"विलोमार्थी शब्द",question:"'लाभ' का विलोम शब्द है:",options:["आय","हानि","व्यय","कमी"],answer:1,explanation:"लाभ का विलोम हानि।"},
+  {subject:"Hindi",topic:"विलोमार्थी शब्द",question:"'प्रकाश' का विलोम शब्द है:",options:["अंधकार","उजाला","किरण","सूर्य"],answer:0,explanation:"प्रकाश का विलोम अंधकार।"},
+  {subject:"Hindi",topic:"विलोमार्थी शब्द",question:"'आलस्य' का विलोम शब्द है:",options:["नींद","स्फूर्ति","थकान","सुस्ती"],answer:1,explanation:"आलस्य का विलोम स्फूर्ति / परिश्रम।"},
+  {subject:"Hindi",topic:"अनेकार्थी शब्द",question:"'अर्थ' शब्द का अर्थ किस विकल्प में नहीं है?",options:["धन","मतलब","प्रयोजन","नदी"],answer:3,explanation:"नदी अर्थ का पर्याय/अर्थ नहीं है।"},
+  {subject:"Hindi",topic:"अनेकार्थी शब्द",question:"'तीर' शब्द के दो मुख्य अर्थ हैं:",options:["बाण और किनारा","जल और नदी","पर्वत और वन","धनुष और तलवार"],answer:0,explanation:"तीर = बाण तथा नदी का किनारा।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'बचपन' कौन-सी संज्ञा है?",options:["जातिवाचक","व्यक्तिवाचक","भाववाचक","द्रव्यवाचक"],answer:2,explanation:"अवस्था या भाव का बोध कराने वाली भाववाचक संज्ञा।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'यह मेरा घर है' में 'यह' कौन-सा सर्वनाम है?",options:["निश्चयवाचक","अनिश्चयवाचक","निजवाचक","प्रश्नवाचक"],answer:0,explanation:"निश्चित वस्तु की ओर संकेत करता है।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'पाँच लड़के खेल रहे हैं' में 'पाँच' कौन-सा विशेषण है?",options:["गुणवाचक","संख्यावाचक","परिमाणवाचक","सार्वनामिक"],answer:1,explanation:"निश्चित संख्या का बोध कराने वाला संख्यावाचक विशेषण।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'सीता खाना पकाती है' में कौन-सी क्रिया है?",options:["अकर्मक","सकर्मक","पूर्वकालिक","प्रेरणार्थक"],answer:1,explanation:"'खाना' कर्म उपस्थित है, इसलिए सकर्मक क्रिया।"},
+  {subject:"Hindi",topic:"अव्यय",question:"'उधर मत जाओ' में 'उधर' कौन-सा क्रियाविशेषण है?",options:["कालवाचक","स्थानवाचक","रीतिवाचक","परिमाणवाचक"],answer:1,explanation:"दिशा या स्थान बताता है।"},
+  {subject:"Hindi",topic:"अव्यय",question:"'वाह! कितना सुंदर दृश्य है' में 'वाह' क्या है?",options:["विस्मयादिबोधक","समुच्चयबोधक","संबंधबोधक","क्रियाविशेषण"],answer:0,explanation:"हर्ष/आश्चर्य प्रकट करने वाला विस्मयादिबोधक।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'अंगूठा दिखाना' मुहावरे का अर्थ है:",options:["मदद करना","साफ इनकार करना","इशारा करना","जीत जाना"],answer:1,explanation:"ऐन मौके पर मना कर देना।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'टका सा जवाब देना' का अर्थ है:",options:["मीठा बोलना","साफ मना कर देना","उधार देना","चुप रहना"],answer:1,explanation:"स्पष्ट और रूखा इनकार करना।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'एक अनार सौ बीमार' लोकोक्ति का अर्थ है:",options:["वस्तु एक और चाहने वाले अनेक","बीमार लोग","फलों की दुकान","अधिक आपूर्ति"],answer:0,explanation:"सीमित वस्तु के लिए अत्यधिक माँग।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'चार चाँद लगाना' का अर्थ है:",options:["रात होना","शोभा बढ़ा देना","गिनती करना","चमकना"],answer:1,explanation:"किसी चीज़ की सुंदरता या प्रतिष्ठा बढ़ाना।"},
+  {subject:"Hindi",topic:"स्वर और व्यंजन",question:"'क' वर्ग के व्यंजनों का उच्चारण स्थान क्या है?",options:["कंठ","तालु","मूर्धा","दंत"],answer:0,explanation:"क, ख, ग, घ, ङ कंठ्य व्यंजन हैं।"},
+  {subject:"Hindi",topic:"स्वर और व्यंजन",question:"'च, छ, ज, झ, ञ' का उच्चारण स्थान है:",options:["ओष्ठ","तालु","कंठ","दंत"],answer:1,explanation:"च वर्ग तालव्य व्यंजन कहलाता है।"},
+
+  // GENERAL AWARENESS + HIMACHAL GK — 20 QUESTIONS
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश दिवस किस तिथि को मनाया जाता है?",options:["25 जनवरी","15 अप्रैल","1 नवंबर","26 जनवरी"],answer:1,explanation:"15 अप्रैल 1948 को मुख्य आयुक्त प्रांत के रूप में गठन।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश में 'फलों का कटोरा' या सेब उत्पादक प्रमुख जिला कौन-सा है?",options:["ऊना","शिमला","हमीरपुर","बिलासपुर"],answer:1,explanation:"शिमला (और किन्नौर/कुल्लू) सेब उत्पादन के लिए प्रसिद्ध हैं।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"'ज्वाला देवी मंदिर' हिमाचल प्रदेश के किस जिले में स्थित है?",options:["कांगड़ा","ऊना","मंडी","बिलासपुर"],answer:0,explanation:"कांगड़ा जिले में।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश में किस स्थान पर 'रॉक-कट' (मसरूर) मंदिर स्थित हैं?",options:["चंबा","कांगड़ा","मंडी","कुल्लू"],answer:1,explanation:"मसरूर रॉक-कट मंदिर कांगड़ा जिले में हैं।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"'लवी मेला' हिमाचल प्रदेश के किस स्थान पर आयोजित होता है?",options:["रामपुर बुशहर","चंबा","कुल्लू","सुंदरनगर"],answer:0,explanation:"रामपुर बुशहर (शिमला जिला)।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश की सबसे छोटी प्राकृतिक झील कौन-सी मानी जाती है?",options:["रेणुका","पंडोह","डल झील","रिवालसर"],answer:1,explanation:"पंडोह झील (कृत्रिम/छोटी) जबकि प्रसिद्ध छोटी झीलों में डल/नाको भी हैं; पंडोह मंडी में है।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"'पिन वैली नेशनल पार्क' किस जिले में स्थित है?",options:["किन्नौर","लाहौल-स्पीति","कुल्लू","चंबा"],answer:1,explanation:"स्पीति क्षेत्र (लाहौल-स्पीति)।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश का राज्य वृक्ष कौन-सा है?",options:["चीड़","देवदार","बांस","बरगद"],answer:1,explanation:"देवदार (Deodar)।"},
+  {subject:"General Awareness",topic:"International and National Organizations",question:"यूनिसेफ (UNICEF) का मुख्यालय कहाँ स्थित है?",options:["जिनेवा","न्यूयॉर्क","पेरिस","रोम"],answer:1,explanation:"न्यूयॉर्क, यूएसए।"},
+  {subject:"General Awareness",topic:"International and National Organizations",question:"खाद्य और कृषि संगठन (FAO) का मुख्यालय कहाँ है?",options:["रोम","वियना","जिनेवा","लंदन"],answer:0,explanation:"रोम, इटली।"},
+  {subject:"General Awareness",topic:"Science: Inventions and Discoveries",question:"टेलीफोन का आविष्कार किसने किया था?",options:["थॉमस एडिसन","अलेक्जेंडर ग्राहम बेल","मारकोनी","फैराडे"],answer:1,explanation:"अलेक्जेंडर ग्राहम बेल।"},
+  {subject:"General Awareness",topic:"Science: Inventions and Discoveries",question:"मनुष्य के शरीर में कुल कितनी हड्डियाँ होती हैं (वयस्क)?",options:["204","206","208","210"],answer:1,explanation:"एक वयस्क मानव शरीर में 206 हड्डियाँ होती हैं।"},
+  {subject:"General Awareness",topic:"Countries and Capitals",question:"बांग्लादेश की राजधानी क्या है?",options:["ढाका","चटगांव","खुलना","कोलकाता"],answer:0,explanation:"ढाका।"},
+  {subject:"General Awareness",topic:"Books and Authors",question:"'पंचतंत्र' के रचयिता कौन हैं?",options:["कालिदास","विष्णु शर्मा","तुलसीदास","वेदव्यास"],answer:1,explanation:"विष्णु शर्मा।"},
+  {subject:"General Awareness",topic:"Important Days",question:"भारत में बाल दिवस कब मनाया जाता है?",options:["5 सितंबर","14 नवंबर","2 अक्टूबर","15 जनवरी"],answer:1,explanation:"14 नवंबर (पंडित जवाहरलाल नेहरू की जयंती)।"},
+  {subject:"General Awareness",topic:"Important Days",question:"अंतरराष्ट्रीय महिला दिवस कब मनाया जाता है?",options:["8 मार्च","22 मार्च","1 मई","5 जून"],answer:0,explanation:"8 मार्च।"},
+  {subject:"General Awareness",topic:"Abbreviations",question:"PIN (डाक) का पूर्ण रूप क्या है?",options:["Postal Index Number","Personal Identity Number","Public Index Name","Post India Number"],answer:0,explanation:"Postal Index Number."},
+  {subject:"General Awareness",topic:"Awards and Honours",question:"साहित्य के क्षेत्र में भारत का सर्वोच्च पुरस्कार कौन-सा है?",options:["ज्ञानपीठ पुरस्कार","अर्जुन पुरस्कार","दादासाहेब फाल्के","पद्म भूषण"],answer:0,explanation:"ज्ञानपीठ पुरस्कार।"},
+  {subject:"General Awareness",topic:"Sports",question:"शतरंज (Chess) के बोर्ड में कुल कितने खाने (वर्ग) होते हैं?",options:["32","48","64","72"],answer:2,explanation:"8 × 8 = 64 वर्ग।"},
+  {subject:"General Awareness",topic:"Government Policies and Schemes",question:"आयुष्मान भारत योजना का मुख्य संबंध किस क्षेत्र से है?",options:["शिक्षा","स्वास्थ्य बीमा","सड़क निर्माण","कृषि"],answer:1,explanation:"स्वास्थ्य सुरक्षा / बीमा।"},
+
+  // REASONING — 10 QUESTIONS
+  {subject:"Reasoning",topic:"Number Series",question:"Find the next number: 4, 9, 16, 25, 36, ?",options:["42","45","49","54"],answer:2,explanation:"Squares starting from 2^2: next is 7^2 = 49."},
+  {subject:"Reasoning",topic:"Number Series",question:"Find the next number: 6, 12, 18, 24, 30, ?",options:["32","34","36","40"],answer:2,explanation:"Multiples of 6 => next is 36."},
+  {subject:"Reasoning",topic:"Alphabet Series",question:"Find the next letter: B, D, F, H, ?",options:["I","J","K","L"],answer:1,explanation:"Skip one letter each time => J."},
+  {subject:"Reasoning",topic:"Analogies",question:"Eye : See :: Ear : ?",options:["Smell","Hear","Taste","Touch"],answer:1,explanation:"Eyes are for seeing; ears are for hearing."},
+  {subject:"Reasoning",topic:"Blood Relations",question:"If P is the husband of Q and R is the mother of P, how is R related to Q?",options:["Mother","Mother-in-law","Sister","Aunt"],answer:1,explanation:"Husband's mother = Mother-in-law."},
+  {subject:"Reasoning",topic:"Number Ranking",question:"In a class of 40 students, Pooja is 15th from the top. What is her rank from the bottom?",options:["25th","26th","27th","24th"],answer:1,explanation:"40 - 15 + 1 = 26th."},
+  {subject:"Reasoning",topic:"Clocks and Calendars",question:"How many degrees does a minute hand move in 15 minutes?",options:["45°","60°","90°","120°"],answer:2,explanation:"60 min = 360° => 15 min = 90°."},
+  {subject:"Reasoning",topic:"Arithmetical Reasoning",question:"A clock strikes 6 times in 5 seconds. How many seconds does it take to strike 12 times?",options:["10 s","11 s","12 s","15 s"],answer:1,explanation:"5 intervals take 5 s (1 s each). 12 strikes have 11 intervals => 11 s."},
+  {subject:"Reasoning",topic:"Cubes and Dice",question:"How many corners (vertices) does a cube have?",options:["6","8","10","12"],answer:1,explanation:"A cube has 8 vertices."},
+  {subject:"Reasoning",topic:"Visual Memory",question:"Choose the odd one out.",options:["January","March","May","April"],answer:3,explanation:"April has 30 days; the other three have 31 days."}
+];
+
 const customTests = {
   1: seedTest1,
   2: mockTest2,
   3: mockTest3,
-  4: mockTest4
+  4: mockTest4,
+  5: mockTest5
 };
 
 const questionBank = Array.from({ length: MOCK_COUNT * PER_TEST }, (_, idx) => {
