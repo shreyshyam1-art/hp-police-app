@@ -298,10 +298,113 @@ const mockTest3 = [
   {subject:"Reasoning",topic:"Visual Memory",question:"Choose the odd one out.",options:["Shimla","Manali","Dharamshala","Mumbai"],answer:3,explanation:"Mumbai is in Maharashtra; the other three are in Himachal Pradesh."}
 ];
 
+const mockTest4 = [
+  // MATHEMATICS — 20 QUESTIONS
+  {subject:"Mathematics",topic:"Percentage",question:"What is 35% of 600?",options:["180","200","210","240"],answer:2,explanation:"(35/100) × 600 = 210."},
+  {subject:"Mathematics",topic:"Percentage",question:"A student scores 360 out of 500 marks. What is his percentage?",options:["68%","70%","72%","75%"],answer:2,explanation:"(360/500) × 100 = 72%."},
+  {subject:"Mathematics",topic:"Profit and Loss",question:"A chair bought for Rs 1,200 is sold at a profit of 15%. Find the selling price.",options:["Rs 1,320","Rs 1,350","Rs 1,380","Rs 1,420"],answer:2,explanation:"SP = 1200 × 1.15 = Rs 1,380."},
+  {subject:"Mathematics",topic:"Profit and Loss",question:"A trader sells a radio for Rs 960 at a loss of 20%. Find the cost price.",options:["Rs 1,100","Rs 1,150","Rs 1,200","Rs 1,250"],answer:2,explanation:"CP = 960 / 0.8 = Rs 1,200."},
+  {subject:"Mathematics",topic:"Fractions and Decimals",question:"Simplify: 5/6 - 1/3 + 1/2.",options:["3/4","5/6","1","7/6"],answer:2,explanation:"(5 - 2 + 3)/6 = 6/6 = 1."},
+  {subject:"Mathematics",topic:"Fractions and Decimals",question:"What is 0.09 × 0.3?",options:["0.0027","0.027","0.27","2.7"],answer:1,explanation:"9 × 3 = 27 with 3 decimal places => 0.027."},
+  {subject:"Mathematics",topic:"Time and Distance",question:"A bus travels 180 km in 3 hours 36 minutes. Find its speed in km/h.",options:["45 km/h","48 km/h","50 km/h","52 km/h"],answer:2,explanation:"3 hr 36 min = 3.6 hr. Speed = 180 / 3.6 = 50 km/h."},
+  {subject:"Mathematics",topic:"Time and Distance",question:"How many seconds does a runner take to cover 400 m at 16 m/s?",options:["20 s","24 s","25 s","30 s"],answer:2,explanation:"Time = 400 / 16 = 25 s."},
+  {subject:"Mathematics",topic:"Time and Distance",question:"Two trains moving in the same direction have speeds 70 km/h and 50 km/h. What is their relative speed?",options:["20 km/h","30 km/h","100 km/h","120 km/h"],answer:0,explanation:"Same direction relative speed = 70 - 50 = 20 km/h."},
+  {subject:"Mathematics",topic:"Mensuration",question:"Find the area of a rectangle of length 25 cm and breadth 8 cm.",options:["160 cm^2","180 cm^2","200 cm^2","220 cm^2"],answer:2,explanation:"Area = 25 × 8 = 200 cm^2."},
+  {subject:"Mathematics",topic:"Mensuration",question:"Find the total surface area of a cube of side 5 cm.",options:["100 cm^2","125 cm^2","150 cm^2","175 cm^2"],answer:2,explanation:"TSA = 6a^2 = 6 × 25 = 150 cm^2."},
+  {subject:"Mathematics",topic:"Mensuration",question:"The area of a circle is 154 cm^2. Find its radius. (pi = 22/7)",options:["5 cm","6 cm","7 cm","14 cm"],answer:2,explanation:"(22/7) × r^2 = 154 => r^2 = 49 => r = 7 cm."},
+  {subject:"Mathematics",topic:"Triangles",question:"Can the sides 3 cm, 4 cm, and 8 cm form a triangle?",options:["Yes","No","Only right-angled","Only equilateral"],answer:1,explanation:"Triangle inequality fails: 3 + 4 = 7 < 8."},
+  {subject:"Mathematics",topic:"Triangles",question:"In a right triangle, hypotenuse is 13 cm and one leg is 5 cm. Find the other leg.",options:["8 cm","10 cm","12 cm","14 cm"],answer:2,explanation:"sqrt(169 - 25) = sqrt(144) = 12 cm."},
+  {subject:"Mathematics",topic:"Statistics",question:"The average of 6 numbers is 15. What is their sum?",options:["75","80","90","95"],answer:2,explanation:"Sum = 6 × 15 = 90."},
+  {subject:"Mathematics",topic:"Statistics",question:"Find the mean of: 10, 20, 30, 40, 50, 60.",options:["30","35","40","45"],answer:1,explanation:"Sum = 210. Mean = 210 / 6 = 35."},
+  {subject:"Mathematics",topic:"Probability",question:"A bag has 4 white, 5 black, and 6 red balls. Probability of drawing a black ball?",options:["1/3","1/4","2/5","1/5"],answer:0,explanation:"Total = 15. P(Black) = 5/15 = 1/3."},
+  {subject:"Mathematics",topic:"Probability",question:"What is the probability of getting an even number on a single roll of a die?",options:["1/6","1/3","1/2","2/3"],answer:2,explanation:"Even numbers: 2, 4, 6 => 3/6 = 1/2."},
+  {subject:"Mathematics",topic:"Percentage",question:"An alloy has 60% copper and 40% zinc. How much zinc is in 25 kg of alloy?",options:["8 kg","10 kg","12 kg","15 kg"],answer:1,explanation:"40% of 25 kg = 10 kg."},
+  {subject:"Mathematics",topic:"Profit and Loss",question:"A shopkeeper gives a 20% discount on a Rs 1,500 jacket. What is the sale price?",options:["Rs 1,100","Rs 1,150","Rs 1,200","Rs 1,250"],answer:2,explanation:"Discount = 300. Sale price = 1500 - 300 = Rs 1,200."},
+
+  // ENGLISH — 20 QUESTIONS
+  {subject:"English",topic:"Tenses",question:"The train _____ before we reached the platform.",options:["left","has left","had left","was leaving"],answer:2,explanation:"Past perfect for the earlier completed past action."},
+  {subject:"English",topic:"Tenses",question:"My father _____ newspapers every morning.",options:["read","reads","is reading","has read"],answer:1,explanation:"Habitual action uses simple present singular 'reads'."},
+  {subject:"English",topic:"Tenses",question:"By next June, she _____ her graduation.",options:["completes","completed","will have completed","is completing"],answer:2,explanation:"Future perfect for completion before a future deadline."},
+  {subject:"English",topic:"Direct and Indirect Speech",question:"He said, 'I bought a new phone.'",options:["He said that he bought a new phone.","He said that he had bought a new phone.","He told he bought a new phone.","He said I had bought a new phone."],answer:1,explanation:"Simple past shifts to past perfect in indirect speech."},
+  {subject:"English",topic:"Direct and Indirect Speech",question:"The doctor said, 'Take this medicine twice a day.'",options:["The doctor told take medicine.","The doctor advised to take that medicine twice a day.","The doctor asked that medicine.","The doctor said taking medicine."],answer:1,explanation:"Advice converts to 'advised + to + V1' and 'this' -> 'that'."},
+  {subject:"English",topic:"Change of Voice",question:"The police caught the thief.",options:["The thief is caught.","The thief was caught by the police.","The thief has been caught.","The thief had caught."],answer:1,explanation:"Simple past passive: was/were + V3."},
+  {subject:"English",topic:"Change of Voice",question:"They have built a new bridge.",options:["A new bridge is built.","A new bridge was built.","A new bridge has been built by them.","A new bridge had been built."],answer:2,explanation:"Present perfect passive: has/have been + V3."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["Ten miles are a long distance.","Ten miles is a long distance.","Ten mile is a long distance.","Ten miles were long distance."],answer:1,explanation:"Plural distance treated as a single unit takes a singular verb."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["He is afraid from dogs.","He is afraid of dogs.","He is afraid with dogs.","He is afraid on dogs."],answer:1,explanation:"'afraid' takes the preposition 'of'."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["Neither Ram nor Shyam were present.","Neither Ram nor Shyam was present.","Neither Ram nor Shyam are present.","Neither Ram or Shyam was present."],answer:1,explanation:"With 'neither...nor', verb agrees with the nearer singular subject."},
+  {subject:"English",topic:"Articles and Determiners",question:"Mount Everest is _____ highest peak in the world.",options:["a","an","the","no article"],answer:2,explanation:"Superlatives take 'the'."},
+  {subject:"English",topic:"Articles and Determiners",question:"He needs _____ hour to finish the report.",options:["a","an","the","no article"],answer:1,explanation:"'hour' begins with a silent 'h' (vowel sound)."},
+  {subject:"English",topic:"Parts of Speech",question:"In 'She ran quickly', 'quickly' is a/an:",options:["Adjective","Adverb","Noun","Conjunction"],answer:1,explanation:"Modifies the verb 'ran'."},
+  {subject:"English",topic:"Parts of Speech",question:"In 'They jumped over the wall', 'over' is a/an:",options:["Preposition","Adverb","Pronoun","Verb"],answer:0,explanation:"Shows spatial relation before 'the wall'."},
+  {subject:"English",topic:"Parts of Speech",question:"Identify the material noun.",options:["Ring","Gold","Jeweller","Bravery"],answer:1,explanation:"'Gold' names the raw substance/material."},
+  {subject:"English",topic:"Tenses",question:"At 8 PM yesterday, we _____ dinner.",options:["have","had","were having","are having"],answer:2,explanation:"Past continuous for an action in progress at a specific past time."},
+  {subject:"English",topic:"Direct and Indirect Speech",question:"She asked me, 'Can you drive?'",options:["She asked me if I could drive.","She told me can I drive.","She asked if could I drive.","She said me I can drive."],answer:0,explanation:"Yes/no questions use 'if/whether' with statement order."},
+  {subject:"English",topic:"Change of Voice",question:"Who broke the glass?",options:["By whom was the glass broken?","Who was broken the glass?","By whom the glass broke?","Whom was broken?"],answer:0,explanation:"Passive interrogative form."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["I am looking forward to meet you.","I am looking forward to meeting you.","I look forward for meeting you.","I am looking forward meeting you."],answer:1,explanation:"'look forward to' is followed by a gerund (V+ing)."},
+  {subject:"English",topic:"Articles and Determiners",question:"There are only _____ apples left in the basket.",options:["much","little","a few","any"],answer:2,explanation:"'a few' is used with countable plural nouns."},
+
+  // HINDI — 20 QUESTIONS
+  {subject:"Hindi",topic:"पर्यायवाची शब्द",question:"'रात' का पर्यायवाची शब्द नहीं है:",options:["रात्रि","रजनी","निशा","दिवस"],answer:3,explanation:"'दिवस' दिन का पर्यायवाची है।"},
+  {subject:"Hindi",topic:"पर्यायवाची शब्द",question:"'पवन' का पर्यायवाची है:",options:["वायु","जल","अग्नि","भू"],answer:0,explanation:"वायु, हवा, अनिल पवन के पर्यायवाची हैं।"},
+  {subject:"Hindi",topic:"पर्यायवाची शब्द",question:"'नदी' का पर्यायवाची शब्द है:",options:["सरिता","पर्वत","सागर","मेघ"],answer:0,explanation:"सरिता, तटिनी नदी के पर्यायवाची हैं।"},
+  {subject:"Hindi",topic:"विलोमार्थी शब्द",question:"'उदय' का विलोम शब्द है:",options:["अस्त","प्रातः","सूर्य","प्रकाश"],answer:0,explanation:"उदय का विलोम अस्त होता है।"},
+  {subject:"Hindi",topic:"विलोमार्थी शब्द",question:"'सत्य' का विलोम शब्द है:",options:["झूठ","असत्य","मिथ्या","कपट"],answer:1,explanation:"सत्य का विलोम असत्य।"},
+  {subject:"Hindi",topic:"विलोमार्थी शब्द",question:"'आदान' का विलोम शब्द है:",options:["लेना","प्रदान","दान","अर्पण"],answer:1,explanation:"आदान का विलोम प्रदान।"},
+  {subject:"Hindi",topic:"अनेकार्थी शब्द",question:"'पत्र' शब्द के दो अर्थ हैं:",options:["पत्ता और चिट्ठी","कलम और कागज","पुस्तक और स्याही","डाक और लिफाफा"],answer:0,explanation:"पत्र = वृक्ष का पत्ता तथा लिखा हुआ संदेश।"},
+  {subject:"Hindi",topic:"अनेकार्थी शब्द",question:"'उत्तर' का अर्थ किस विकल्प में सही नहीं है?",options:["जवाब","दिशा","बाद का","पश्चिम"],answer:3,explanation:"पश्चिम उत्तर का अर्थ नहीं है।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'गंगा' कौन-सी संज्ञा है?",options:["जातिवाचक","व्यक्तिवाचक","भाववाचक","द्रव्यवाचक"],answer:1,explanation:"एक विशेष नदी का नाम होने से व्यक्तिवाचक संज्ञा।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'कोई दरवाजे पर खड़ा है' में 'कोई' कौन-सा सर्वनाम है?",options:["निश्चयवाचक","अनिश्चयवाचक","प्रश्नवाचक","निजवाचक"],answer:1,explanation:"अनिश्चित व्यक्ति का बोध होने से अनिश्चयवाचक।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'दो किलो चावल' में कौन-सा विशेषण है?",options:["संख्यावाचक","परिमाणवाचक","गुणवाचक","सार्वनामिक"],answer:1,explanation:"तौल/मात्रा बताने के कारण परिमाणवाचक विशेषण।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'वह पढ़कर सो गया' में 'पढ़कर' कौन-सी क्रिया है?",options:["सकर्मक","पूर्वकालिक","प्रेरणार्थक","अकर्मक"],answer:1,explanation:"मुख्य क्रिया से पहले समाप्त होने वाली पूर्वकालिक क्रिया।"},
+  {subject:"Hindi",topic:"अव्यय",question:"'यहाँ आओ' में 'यहाँ' कौन-सा क्रियाविशेषण है?",options:["स्थानवाचक","कालवाचक","रीतिवाचक","परिमाणवाचक"],answer:0,explanation:"स्थान का बोध कराता है।"},
+  {subject:"Hindi",topic:"अव्यय",question:"'परंतु' किस प्रकार का अव्यय है?",options:["समुच्चयबोधक","संबंधबोधक","विस्मयादिबोधक","क्रियाविशेषण"],answer:0,explanation:"वाक्यों/उपवाक्यों को जोड़ने वाला समुच्चयबोधक।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'आँखें चुराना' मुहावरे का अर्थ है:",options:["चोरी करना","सामने आने से बचना","घूरना","रोना"],answer:1,explanation:"नजर बचाना या सामने आने से कतराना।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'गले का हार होना' का अर्थ है:",options:["बहुत प्रिय होना","भारी होना","खो जाना","महँगा होना"],answer:0,explanation:"अत्यंत प्यारा होना।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'बंदर क्या जाने अदरक का स्वाद' का अर्थ है:",options:["अयोग्य व्यक्ति अच्छी वस्तु की कद्र नहीं जानता","बंदर फल खाता है","अदरक कड़वा होता है","चालाकी करना"],answer:0,explanation:"गुण की पहचान न होने का भाव।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'पानी-पानी होना' मुहावरे का अर्थ है:",options:["भीग जाना","बहुत लज्जित होना","प्यास लगना","तैरना"],answer:1,explanation:"शर्मिंदा या लज्जित होना।"},
+  {subject:"Hindi",topic:"स्वर और व्यंजन",question:"हिंदी में कुल कितने स्वर (परंपरागत रूप से) माने जाते हैं?",options:["10","11","12","14"],answer:1,explanation:"अ, आ, इ, ई, उ, ऊ, ऋ, ए, ऐ, ओ, औ — कुल 11 स्वर।"},
+  {subject:"Hindi",topic:"स्वर और व्यंजन",question:"'श्र' किन वर्णों से बना है?",options:["श् + र","स + र","ष + र","ह + र"],answer:0,explanation:"श्र = श् + र (संयुक्त व्यंजन)।"},
+
+  // GENERAL AWARENESS + HIMACHAL GK — 20 QUESTIONS
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश की शीतकालीन राजधानी कौन-सी है?",options:["शिमला","धर्मशाला","मंडी","कुल्लू"],answer:1,explanation:"धर्मशाला हिमाचल प्रदेश की शीतकालीन राजधानी है।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"शिमला समझौता किस वर्ष हुआ था?",options:["1965","1971","1972","1975"],answer:2,explanation:"2 जुलाई 1972 को शिमला समझौता हुआ।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश का पहला मुख्यमंत्री कौन था?",options:["शांता कुमार","डॉ. यशवंत सिंह परमार","वीरभद्र सिंह","रामलाल ठाकुर"],answer:1,explanation:"डॉ. यशवंत सिंह परमार।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"'चंद्रताल' झील किस जिले में स्थित है?",options:["किन्नौर","लाहौल-स्पीति","चंबा","कुल्लू"],answer:1,explanation:"लाहौल-स्पीति जिले में।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"कांगड़ा किला किस नदी के किनारे स्थित है?",options:["सतलुज","बाणगंगा","रावी","यमुना"],answer:1,explanation:"बाणगंगा और मांझी नदियों के संगम/किनारे।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"'शिपकी ला' दर्रा हिमाचल प्रदेश को किससे जोड़ता है?",options:["लद्दाख","तिब्बत","उत्तराखंड","जम्मू-कश्मीर"],answer:1,explanation:"किन्नौर से तिब्बत की ओर।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"प्रसिद्ध 'हडिंबा देवी मंदिर' कहाँ स्थित है?",options:["मंडी","मनाली","चंबा","सोलन"],answer:1,explanation:"मनाली (कुल्लू जिला)।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश लोक सेवा आयोग (HPPSC) का मुख्यालय कहाँ है?",options:["धर्मशाला","शिमला","हमीरपुर","मंडी"],answer:1,explanation:"शिमला में।"},
+  {subject:"General Awareness",topic:"International and National Organizations",question:"सार्क (SAARC) का मुख्यालय कहाँ स्थित है?",options:["नई दिल्ली","काठमांडू","ढाका","कोलंबो"],answer:1,explanation:"काठमांडू, नेपाल।"},
+  {subject:"General Awareness",topic:"International and National Organizations",question:"अंतरराष्ट्रीय श्रम संगठन (ILO) का मुख्यालय कहाँ है?",options:["पेरिस","जिनेवा","लंदन","रोम"],answer:1,explanation:"जिनेवा, स्विट्जरलैंड।"},
+  {subject:"General Awareness",topic:"Science: Inventions and Discoveries",question:"गुरुत्वाकर्षण का नियम किसने दिया था?",options:["गैलीलियो","आइज़ैक न्यूटन","केप्लर","आइंस्टीन"],answer:1,explanation:"सर आइज़ैक न्यूटन।"},
+  {subject:"General Awareness",topic:"Science: Inventions and Discoveries",question:"पौधों में प्रकाश संश्लेषण के लिए कौन-सी गैस आवश्यक है?",options:["ऑक्सीजन","कार्बन डाइऑक्साइड","नाइट्रोजन","हाइड्रोजन"],answer:1,explanation:"कार्बन डाइऑक्साइड (CO2)।"},
+  {subject:"General Awareness",topic:"Countries and Capitals",question:"भूटान की राजधानी क्या है?",options:["थिंपू","काठमांडू","पारो","पुनाखा"],answer:0,explanation:"थिंपू।"},
+  {subject:"General Awareness",topic:"Books and Authors",question:"'अर्थशास्त्र' के लेखक कौन हैं?",options:["कालिदास","कौटिल्य (चाणक्य)","बाणभट्ट","पाणिनि"],answer:1,explanation:"कौटिल्य / चाणक्य।"},
+  {subject:"General Awareness",topic:"Important Days",question:"भारत में गणतंत्र दिवस कब मनाया जाता है?",options:["15 अगस्त","26 जनवरी","2 अक्टूबर","14 नवंबर"],answer:1,explanation:"26 जनवरी।"},
+  {subject:"General Awareness",topic:"Important Days",question:"विश्व स्वास्थ्य दिवस कब मनाया जाता है?",options:["7 अप्रैल","22 अप्रैल","1 मई","5 जून"],answer:0,explanation:"7 अप्रैल।"},
+  {subject:"General Awareness",topic:"Abbreviations",question:"GST का पूर्ण रूप क्या है?",options:["Goods and Services Tax","General Sales Tax","Government Service Tariff","Goods Supply Tax"],answer:0,explanation:"Goods and Services Tax."},
+  {subject:"General Awareness",topic:"Awards and Honours",question:"भारत का सर्वोच्च वीरता पुरस्कार कौन-सा है?",options:["महावीर चक्र","परमवीर चक्र","कीर्ति चक्र","शौर्य चक्र"],answer:1,explanation:"परमवीर चक्र।"},
+  {subject:"General Awareness",topic:"Sports",question:"क्रिकेट के एक ओवर में वैध गेंदों की संख्या कितनी होती है?",options:["5","6","7","8"],answer:1,explanation:"6 गेंदें।"},
+  {subject:"General Awareness",topic:"Government Policies and Schemes",question:"प्रधानमंत्री जन धन योजना किस वर्ष शुरू की गई थी?",options:["2013","2014","2015","2016"],answer:1,explanation:"अगस्त 2014।"},
+
+  // REASONING — 10 QUESTIONS
+  {subject:"Reasoning",topic:"Number Series",question:"Find the next number: 1, 3, 7, 15, 31, ?",options:["45","57","63","71"],answer:2,explanation:"Pattern: ×2 + 1 => 31 × 2 + 1 = 63."},
+  {subject:"Reasoning",topic:"Number Series",question:"Find the next number: 100, 90, 81, 73, 66, ?",options:["58","60","61","62"],answer:1,explanation:"Differences: -10, -9, -8, -7, next -6 => 60."},
+  {subject:"Reasoning",topic:"Alphabet Series",question:"Find the next letter: Z, X, V, T, ?",options:["R","S","Q","P"],answer:0,explanation:"Skip one letter backwards => R."},
+  {subject:"Reasoning",topic:"Analogies",question:"Pen : Write :: Knife : ?",options:["Eat","Cut","Draw","Cook"],answer:1,explanation:"A pen is used to write; a knife is used to cut."},
+  {subject:"Reasoning",topic:"Blood Relations",question:"Pointing to a boy, Meera said, 'He is the son of my brother.' How is the boy related to Meera?",options:["Son","Nephew","Cousin","Brother"],answer:1,explanation:"Brother's son = Nephew."},
+  {subject:"Reasoning",topic:"Number Ranking",question:"In a queue of 50 people, Ravi is 25th from the front. Rank from the back?",options:["25th","26th","27th","24th"],answer:1,explanation:"50 - 25 + 1 = 26th."},
+  {subject:"Reasoning",topic:"Clocks and Calendars",question:"How many hours are there in 4 days?",options:["72","84","96","108"],answer:2,explanation:"4 × 24 = 96 hours."},
+  {subject:"Reasoning",topic:"Arithmetical Reasoning",question:"If 6 workers complete a wall in 10 days, how many days will 12 workers take at the same rate?",options:["4","5","6","8"],answer:1,explanation:"Inverse proportion: (6 × 10) / 12 = 5 days."},
+  {subject:"Reasoning",topic:"Cubes and Dice",question:"How many edges does a cube have?",options:["6","8","10","12"],answer:3,explanation:"A cube has 12 edges."},
+  {subject:"Reasoning",topic:"Visual Memory",question:"Choose the odd one out.",options:["Circle","Oval","Sphere","Triangle"],answer:2,explanation:"Sphere is 3D; Circle, Oval, and Triangle are 2D."}
+];
+
 const customTests = {
   1: seedTest1,
   2: mockTest2,
-  3: mockTest3
+  3: mockTest3,
+  4: mockTest4
 };
 
 const questionBank = Array.from({ length: MOCK_COUNT * PER_TEST }, (_, idx) => {
@@ -321,4 +424,3 @@ const questionBank = Array.from({ length: MOCK_COUNT * PER_TEST }, (_, idx) => {
     explanation: `${base.explanation} (Mock Test ${testNum})`
   };
 });
-
