@@ -297,3 +297,10 @@ const mockTest3 = [
   {subject:"Reasoning",topic:"Cubes and Dice",question:"On a standard die, what is the sum of numbers on any two opposite faces?",options:["5","6","7","8"],answer:2,explanation:"Opposite faces on a standard die sum to 7."},
   {subject:"Reasoning",topic:"Visual Memory",question:"Choose the odd one out.",options:["Shimla","Manali","Dharamshala","Mumbai"],answer:3,explanation:"Mumbai is in Maharashtra; the other three are in Himachal Pradesh."}
 ];
+
+const customTests = {
+  1: seedTest1,
+  2: mockTest2,
+  3: mockTest3
+};
+
