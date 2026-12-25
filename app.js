@@ -48,7 +48,19 @@ function showMocks() {
     const start = (t - 1) * Q_PER_TEST;
     const slice = bank.slice(start, start + Q_PER_TEST);
     const btn = document.createElement("button");
-    btn.textContent = slice.length ? `Mock Test ${t} (${slice.length})` : `Mock Test ${t} (Soon)`;
+
+    let savedScore = null;
+    try {
+      savedScore = JSON.parse(localStorage.getItem(`hp_mock_${t}_score`) || "null");
+    } catch (_) {}
+
+    btn.innerHTML = slice.length
+      ? savedScore
+        ? `Mock Test ${t}<br><small>Score: ${savedScore.score} / ${savedScore.total} (${savedScore.pct}%)</small>`
+        : `Mock Test ${t} (${slice.length})`
+      : `Mock Test ${t} (Soon)`;
+
+    if (savedScore) btn.classList.add("done");
     btn.disabled = slice.length === 0;
     btn.onclick = () => {
       activeQs = slice;
@@ -172,16 +184,6 @@ function submitTest(auto) {
   if (!auto && !confirm(`Submit ${modeLabel}? Unanswered: ${answers.filter((a) => a === null).length}`)) return;
   clearInterval(timerId);
   if (storageKey) localStorage.removeItem(storageKey);
-if (storageKey) {
-  localStorage.setItem(
-    `${storageKey}_score`,
-    JSON.stringify({
-      score: Number(score.toFixed(2)),
-      total: activeQs.length,
-      pct
-    })
-  );
-}
 
   let score = 0, correct = 0, wrong = 0;
   activeQs.forEach((q, i) => {
@@ -193,16 +195,35 @@ if (storageKey) {
   const unattempted = activeQs.length - correct - wrong;
   const pct = ((score / activeQs.length) * 100).toFixed(2);
 
+  if (storageKey) {
+    localStorage.setItem(
+      `${storageKey}_score`,
+      JSON.stringify({
+        score: Number(score.toFixed(2)),
+        total: activeQs.length,
+        pct
+      })
+    );
+  }
+
   contentEl.innerHTML = `
     <h2>${modeLabel} Results</h2>
     <p><strong>Score:</strong> ${score.toFixed(2)} / ${activeQs.length} (${pct}%)</p>
     <p>Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}</p>
     <div class="controls">
       <button type="button" class="primary" id="rev-btn">Review Answers</button>
+      ${storageKey ? `<button type="button" id="reset-score">Clear Saved Score</button>` : ""}
       <button type="button" onclick="showMocks()">All Mock Tests</button>
     </div>
   `;
   document.getElementById("rev-btn").onclick = renderReview;
+  const resetBtn = document.getElementById("reset-score");
+  if (resetBtn) {
+    resetBtn.onclick = () => {
+      localStorage.removeItem(`${storageKey}_score`);
+      showMocks();
+    };
+  }
 }
 
 function renderReview() {
@@ -232,4 +253,3 @@ if ("serviceWorker" in navigator) {
 }
 
 showMocks();
-
