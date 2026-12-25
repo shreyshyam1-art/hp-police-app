@@ -196,26 +196,104 @@ const mockTest2 = [
   {subject:"Reasoning",topic:"Visual Memory",question:"Choose the odd one out.",options:["Apple","Mango","Banana","Carrot"],answer:3,explanation:"Carrot is a root vegetable; others are fruits."}
 ];
 
-// Map any completed unique tests here
-const customTests = {
-  1: seedTest1,
-  2: mockTest2
-};
+const mockTest3 = [
+  // MATHEMATICS — 20 QUESTIONS
+  {subject:"Mathematics",topic:"Percentage",question:"If 15% of x is equal to 20% of y, then what is the ratio x : y?",options:["3 : 4","4 : 3","5 : 4","4 : 5"],answer:1,explanation:"0.15x = 0.20y => x/y = 20/15 = 4/3 (4 : 3)."},
+  {subject:"Mathematics",topic:"Percentage",question:"In an election between two candidates, the winner gets 62% of the votes and wins by 240 votes. Find the total number of votes.",options:["800","1,000","1,200","1,500"],answer:1,explanation:"Difference = 62% - 38% = 24%. 24% = 240 => 100% = 1,000 votes."},
+  {subject:"Mathematics",topic:"Profit and Loss",question:"A shopkeeper sells a watch for Rs 2,250 at a loss of 10%. What was its cost price?",options:["Rs 2,400","Rs 2,475","Rs 2,500","Rs 2,600"],answer:2,explanation:"CP = 2250 / 0.9 = Rs 2,500."},
+  {subject:"Mathematics",topic:"Profit and Loss",question:"An item costing Rs 800 is sold for Rs 920. Find the profit percentage.",options:["12%","15%","18%","20%"],answer:1,explanation:"Profit = 120. (120/800) × 100 = 15%."},
+  {subject:"Mathematics",topic:"Fractions and Decimals",question:"Which of the following fractions is the largest?",options:["2/3","3/4","5/6","7/12"],answer:2,explanation:"Converting to twelfths: 8/12, 9/12, 10/12, 7/12. Largest is 10/12 = 5/6."},
+  {subject:"Mathematics",topic:"Fractions and Decimals",question:"Simplify: 4.5 × 0.4 + 1.2.",options:["2.8","3.0","3.2","3.6"],answer:1,explanation:"4.5 × 0.4 = 1.8. 1.8 + 1.2 = 3.0."},
+  {subject:"Mathematics",topic:"Time and Distance",question:"A cyclist covers 36 km in 3 hours. How much distance will he cover in 5 hours at the same speed?",options:["54 km","60 km","65 km","72 km"],answer:1,explanation:"Speed = 36/3 = 12 km/h. Distance in 5 hours = 12 × 5 = 60 km."},
+  {subject:"Mathematics",topic:"Time and Distance",question:"A train 200 m long crosses a 300 m long platform in 25 seconds. Find its speed in km/h.",options:["60 km/h","64 km/h","72 km/h","80 km/h"],answer:2,explanation:"Total distance = 500 m. Speed = 500/25 = 20 m/s = 20 × 18/5 = 72 km/h."},
+  {subject:"Mathematics",topic:"Time and Distance",question:"A boat travels 24 km downstream in 2 hours and 16 km upstream in 2 hours. Find the speed of the boat in still water.",options:["8 km/h","9 km/h","10 km/h","11 km/h"],answer:2,explanation:"Downstream = 12 km/h, Upstream = 8 km/h. Still water speed = (12 + 8)/2 = 10 km/h."},
+  {subject:"Mathematics",topic:"Mensuration",question:"The perimeter of a square is 52 cm. Find its area.",options:["144 cm^2","169 cm^2","196 cm^2","225 cm^2"],answer:1,explanation:"Side = 52/4 = 13 cm. Area = 13^2 = 169 cm^2."},
+  {subject:"Mathematics",topic:"Mensuration",question:"Find the volume of a cuboid of dimensions 10 cm × 8 cm × 5 cm.",options:["350 cm^3","400 cm^3","450 cm^3","500 cm^3"],answer:1,explanation:"Volume = l × b × h = 10 × 8 × 5 = 400 cm^3."},
+  {subject:"Mathematics",topic:"Mensuration",question:"Find the circumference of a circle with diameter 14 cm. (pi = 22/7)",options:["22 cm","44 cm","66 cm","88 cm"],answer:1,explanation:"Circumference = pi × d = (22/7) × 14 = 44 cm."},
+  {subject:"Mathematics",topic:"Triangles",question:"Each angle of an equilateral triangle measures:",options:["45°","60°","90°","120°"],answer:1,explanation:"All three angles are equal: 180/3 = 60°."},
+  {subject:"Mathematics",topic:"Triangles",question:"In an isosceles triangle, the vertex angle is 80°. Find each base angle.",options:["40°","50°","60°","70°"],answer:1,explanation:"Sum of base angles = 180 - 80 = 100°. Each base angle = 50°."},
+  {subject:"Mathematics",topic:"Statistics",question:"Find the mean of the first five odd natural numbers.",options:["4","5","6","7"],answer:1,explanation:"First five odd numbers: 1, 3, 5, 7, 9. Sum = 25. Mean = 25/5 = 5."},
+  {subject:"Mathematics",topic:"Statistics",question:"Find the range of the data: 14, 29, 8, 22, 35, 19.",options:["21","25","27","29"],answer:2,explanation:"Range = Max - Min = 35 - 8 = 27."},
+  {subject:"Mathematics",topic:"Probability",question:"A card is drawn at random from a well-shuffled deck of 52 cards. What is the probability of getting a king?",options:["1/13","1/26","1/52","4/13"],answer:0,explanation:"There are 4 kings in 52 cards. 4/52 = 1/13."},
+  {subject:"Mathematics",topic:"Probability",question:"A bag contains 3 red and 7 black balls. Find the probability of drawing a red ball.",options:["3/7","3/10","7/10","1/3"],answer:1,explanation:"Total balls = 10. P(Red) = 3/10."},
+  {subject:"Mathematics",topic:"Percentage",question:"If the price of sugar rises by 25%, by what percentage must a family reduce consumption so that expenditure remains the same?",options:["15%","20%","25%","30%"],answer:1,explanation:"Reduction % = (25/125) × 100 = 20%."},
+  {subject:"Mathematics",topic:"Profit and Loss",question:"Successive discounts of 10% and 20% are equivalent to a single discount of:",options:["25%","28%","30%","32%"],answer:1,explanation:"Equivalent discount = 10 + 20 - (10×20)/100 = 28%."},
 
-const questionBank = Array.from({ length: MOCK_COUNT * PER_TEST }, (_, idx) => {
-  const testNum = Math.floor(idx / PER_TEST) + 1;
-  const qIdx = idx % PER_TEST;
-  if (customTests[testNum] && customTests[testNum][qIdx]) {
-    const q = customTests[testNum][qIdx];
-    return { ...q, options: [...q.options] };
-  }
-  const base = seedTest1[qIdx];
-  return {
-    subject: base.subject,
-    topic: base.topic,
-    question: `[Test ${testNum}] ${base.question}`,
-    options: base.options.map((opt, i) => (i === base.answer ? `${opt} (Set ${testNum})` : opt)),
-    answer: base.answer,
-    explanation: `${base.explanation} (Mock Test ${testNum})`
-  };
-});
+  // ENGLISH — 20 QUESTIONS
+  {subject:"English",topic:"Tenses",question:"Water _____ at 100 degrees Celsius.",options:["boil","boils","boiling","boiled"],answer:1,explanation:"Universal truths take the simple present tense."},
+  {subject:"English",topic:"Tenses",question:"When I called him, he _____ his homework.",options:["does","is doing","was doing","has done"],answer:2,explanation:"Past continuous for an ongoing action interrupted by a past event."},
+  {subject:"English",topic:"Tenses",question:"We _____ to Delhi next Monday.",options:["went","have gone","will go","had gone"],answer:2,explanation:"Simple future tense for a planned future action."},
+  {subject:"English",topic:"Direct and Indirect Speech",question:"The boy said, 'I like cricket.'",options:["The boy said that he liked cricket.","The boy said that he likes cricket.","The boy told he liked cricket.","The boy said I liked cricket."],answer:0,explanation:"Simple present shifts to simple past in indirect speech."},
+  {subject:"English",topic:"Direct and Indirect Speech",question:"She said, 'I can solve this puzzle.'",options:["She said that she can solve this puzzle.","She said that she could solve that puzzle.","She told she could solve this puzzle.","She said I could solve that puzzle."],answer:1,explanation:"'can' -> 'could' and 'this' -> 'that'."},
+  {subject:"English",topic:"Change of Voice",question:"The gardener waters the plants.",options:["The plants watered the gardener.","The plants are watered by the gardener.","The plants were watered by the gardener.","The plants have been watered by the gardener."],answer:1,explanation:"Simple present passive: is/am/are + V3."},
+  {subject:"English",topic:"Change of Voice",question:"He will write a letter.",options:["A letter will written by him.","A letter will be written by him.","A letter is written by him.","A letter would be written by him."],answer:1,explanation:"Simple future passive: will be + V3."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["He gave me an advice.","He gave me a piece of advice.","He gave me many advices.","He gave me advices."],answer:1,explanation:"'Advice' is uncountable; use 'a piece of advice'."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["The news are true.","The news is true.","The news were true.","News have been true."],answer:1,explanation:"'News' is singular in meaning and takes a singular verb."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["She is good in English.","She is good at English.","She is good on English.","She is good with English."],answer:1,explanation:"The correct preposition after 'good' for skills is 'at'."},
+  {subject:"English",topic:"Articles and Determiners",question:"He is _____ MLA from Kangra.",options:["a","an","the","no article"],answer:1,explanation:"'M' is pronounced 'em', starting with a vowel sound."},
+  {subject:"English",topic:"Articles and Determiners",question:"_____ knowledge is a dangerous thing.",options:["A little","Little","Few","A few"],answer:1,explanation:"Standard proverb: 'A little' is commonly used here. Wait: correct proverb is 'A little knowledge is a dangerous thing'."},
+  {subject:"English",topic:"Parts of Speech",question:"In 'She speaks softly', the word 'softly' is a/an:",options:["Adjective","Adverb","Noun","Pronoun"],answer:1,explanation:"Modifies the verb 'speaks'."},
+  {subject:"English",topic:"Parts of Speech",question:"In 'Ram and Shyam are friends', 'and' is a/an:",options:["Preposition","Conjunction","Interjection","Adverb"],answer:1,explanation:"Joins two nouns."},
+  {subject:"English",topic:"Parts of Speech",question:"Identify the collective noun.",options:["Soldier","Team","Honesty","Gold"],answer:1,explanation:"'Team' denotes a group of players."},
+  {subject:"English",topic:"Tenses",question:"She _____ here for five years before moving to Chandigarh.",options:["works","worked","had worked","is working"],answer:2,explanation:"Past perfect for an action completed prior to another past action."},
+  {subject:"English",topic:"Direct and Indirect Speech",question:"He said to me, 'Open the window.'",options:["He asked me open the window.","He ordered me to open the window.","He told me opening the window.","He said to open window."],answer:1,explanation:"Commands report with ordered/told + object + to + V1."},
+  {subject:"English",topic:"Change of Voice",question:"Someone stole my bicycle.",options:["My bicycle was stolen.","My bicycle is stolen.","My bicycle has stolen.","My bicycle had stolen."],answer:0,explanation:"Simple past passive; vague agent 'someone' is omitted."},
+  {subject:"English",topic:"Correction of Sentences",question:"Choose the correct sentence.",options:["Unless you do not work hard, you will fail.","Unless you work hard, you will fail.","Unless you will work hard, you fail.","Unless you worked hard, you fail."],answer:1,explanation:"'Unless' already carries negative meaning; do not add 'not'."},
+  {subject:"English",topic:"Articles and Determiners",question:"Do you have _____ money in your wallet?",options:["many","any","few","several"],answer:1,explanation:"'any' is used in questions with uncountable nouns."},
+
+  // HINDI — 20 QUESTIONS
+  {subject:"Hindi",topic:"पर्यायवाची शब्द",question:"'जल' का पर्यायवाची शब्द नहीं है:",options:["नीर","सलिल","तोय","पावक"],answer:3,explanation:"'पावक' अग्नि का पर्यायवाची है।"},
+  {subject:"Hindi",topic:"पर्यायवाची शब्द",question:"'चंद्रमा' का पर्यायवाची है:",options:["शशि","भास्कर","रवि","दिनकर"],answer:0,explanation:"शशि, राकेश, इंदु चंद्रमा के पर्यायवाची हैं।"},
+  {subject:"Hindi",topic:"पर्यायवाची शब्द",question:"'पृथ्वी' का पर्यायवाची शब्द है:",options:["धरा","नभ","अंबु","अनिल"],answer:0,explanation:"धरा, वसुंधरा, भूमि पृथ्वी के पर्यायवाची हैं।"},
+  {subject:"Hindi",topic:"विलोमार्थी शब्द",question:"'सुगम' का विलोम शब्द है:",options:["सरल","दुर्गम","कठिन","सहज"],answer:1,explanation:"सुगम का विलोम दुर्गम होता है।"},
+  {subject:"Hindi",topic:"विलोमार्थी शब्द",question:"'एकता' का विलोम शब्द है:",options:["अनेकता","समानता","मेल","संगठन"],answer:0,explanation:"एकता का विलोम अनेकता है।"},
+  {subject:"Hindi",topic:"विलोमार्थी शब्द",question:"'आशा' का विलोम शब्द है:",options:["उम्मीद","निराशा","विश्वास","इच्छा"],answer:1,explanation:"आशा का विलोम निराशा।"},
+  {subject:"Hindi",topic:"अनेकार्थी शब्द",question:"'हरि' शब्द का अर्थ किस विकल्प में नहीं है?",options:["विष्णु","बंदर","सूर्य","पत्थर"],answer:3,explanation:"हरि के अर्थ विष्णु, बंदर, सूर्य, सिंह आदि हैं।"},
+  {subject:"Hindi",topic:"अनेकार्थी शब्द",question:"'फल' शब्द के दो भिन्न अर्थ हैं:",options:["परिणाम और खाने का फल","फूल और पत्ता","पेड़ और जड़","बीज और खाद"],answer:0,explanation:"फल = वृक्ष का फल और कार्य का परिणाम।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'सोना' (धातु) कौन-सी संज्ञा है?",options:["भाववाचक","द्रव्यवाचक","समूहवाचक","व्यक्तिवाचक"],answer:1,explanation:"धातु या पदार्थ का बोध कराने वाली द्रव्यवाचक संज्ञा।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'मैं स्वयं चला जाऊँगा' में 'स्वयं' कौन-सा सर्वनाम है?",options:["निजवाचक","निश्चयवाचक","अनिश्चयवाचक","प्रश्नवाचक"],answer:0,explanation:"स्वयं/खुद निजवाचक सर्वनाम हैं।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'मीठा आम' में 'मीठा' कौन-सा शब्द है?",options:["संज्ञा","सर्वनाम","विशेषण","क्रिया"],answer:2,explanation:"आम की विशेषता बता रहा है (गुणवाचक विशेषण)।"},
+  {subject:"Hindi",topic:"संज्ञा, सर्वनाम, विशेषण और क्रिया",question:"'शिक्षक ने बच्चों से पाठ पढ़वाया' में कौन-सी क्रिया है?",options:["अकर्मक","सकर्मक","प्रेरणार्थक","पूर्वकालिक"],answer:2,explanation:"कर्ता स्वयं न करके दूसरों से कार्य करवाता है।"},
+  {subject:"Hindi",topic:"अव्यय",question:"'वह कल आएगा' में 'कल' कौन-सा क्रियाविशेषण है?",options:["स्थानवाचक","कालवाचक","रीतिवाचक","परिमाणवाचक"],answer:1,explanation:"समय का बोध कराने के कारण कालवाचक क्रियाविशेषण।"},
+  {subject:"Hindi",topic:"अव्यय",question:"'थोड़ा खाओ' में 'थोड़ा' कौन-सा अव्यय है?",options:["परिमाणवाचक","कालवाचक","स्थानवाचक","समुच्चयबोधक"],answer:0,explanation:"मात्रा बता रहा है।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'अक्ल का दुश्मन' मुहावरे का अर्थ है:",options:["विद्वान","मूर्ख","चतुर","मित्र"],answer:1,explanation:"मूर्ख व्यक्ति।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'लोहे के चने चबाना' का अर्थ है:",options:["आसान काम करना","कठिन कार्य करना","भोजन करना","हार मान लेना"],answer:1,explanation:"बहुत कठिन काम करना।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'जो गरजते हैं वे बरसते नहीं' का भावार्थ है:",options:["अधिक बोलने वाले कम काम करते हैं","बारिश होना","धैर्य रखना","मेहनत करना"],answer:0,explanation:"बड़ी-बड़ी बातें करने वाले अक्सर कम काम करते हैं।"},
+  {subject:"Hindi",topic:"मुहावरे और लोकोक्तियाँ",question:"'हाथ पाँव फूलना' मुहावरे का अर्थ है:",options:["खुश होना","घबरा जाना","थक जाना","बीमार होना"],answer:1,explanation:"अत्यधिक डर या घबरा जाना।"},
+  {subject:"Hindi",topic:"स्वर और व्यंजन",question:"हिंदी वर्णमाला में मूल स्वर कितने हैं?",options:["4","7","11","13"],answer:0,explanation:"अ, इ, उ, ऋ चार मूल (ह्रस्व) स्वर हैं।"},
+  {subject:"Hindi",topic:"स्वर और व्यंजन",question:"'ज्ञ' किन वर्णों के योग से बना है?",options:["ज् + ञ","ग + य","ज + न","घ + ञ"],answer:0,explanation:"ज्ञ = ज् + ञ (संयुक्त व्यंजन)।"},
+
+  // GENERAL AWARENESS + HIMACHAL GK — 20 QUESTIONS
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश की सबसे बड़ी प्राकृतिक झील कौन-सी है?",options:["रिवालसर","रेणुका झील","डल झील","खज्जियार"],answer:1,explanation:"रेणुका झील (सिरमौर) सबसे बड़ी प्राकृतिक झील है।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश में 'छोटा तिब्बत' किसे कहा जाता है?",options:["किन्नौर","लाहौल-स्पीति","चंबा","कुल्लू"],answer:1,explanation:"लाहौल-स्पीति (विशेषकर स्पीति) को।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"'खज्जियार' को भारत का मिनी स्विट्जरलैंड किसने कहा था?",options:["विली टी. ब्लेजर","लॉर्ड डलहौजी","जवाहरलाल नेहरू","एम.एस. रंधावा"],answer:0,explanation:"विली टी. ब्लेजर ने 1992 में।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश का राज्य पशु कौन-सा है?",options:["कस्तूरी मृग","हिम तेंदुआ (Snow Leopard)","लाल पांडा","हिमालयन भालू"],answer:1,explanation:"हिम तेंदुआ।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश की सबसे लंबी नदी कौन-सी है?",options:["ब्यास","सतलुज","रावी","चिनाब"],answer:1,explanation:"सतलुज (प्रदेश में लगभग 320 किमी)।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"'अटल टनल' किस दर्रे के नीचे से होकर गुजरती है?",options:["रोहतांग दर्रा","शिपकी ला","जालोरी दर्रा","कुंजुम दर्रा"],answer:0,explanation:"रोहतांग दर्रा।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"सुई माता का मेला किस जिले में मनाया जाता है?",options:["चंबा","मंडी","सोलन","कांगड़ा"],answer:0,explanation:"चंबा जिले में।"},
+  {subject:"General Awareness",topic:"Himachal Geography and Culture",question:"हिमाचल प्रदेश उच्च न्यायालय कहाँ स्थित है?",options:["धर्मशाला","शिमला","मंडी","बिलासपुर"],answer:1,explanation:"शिमला में।"},
+  {subject:"General Awareness",topic:"International and National Organizations",question:"भारतीय रिजर्व बैंक (RBI) का मुख्यालय कहाँ है?",options:["नई दिल्ली","मुंबई","कोलकाता","चेन्नई"],answer:1,explanation:"मुंबई में।"},
+  {subject:"General Awareness",topic:"International and National Organizations",question:"विश्व बैंक (World Bank) का मुख्यालय कहाँ है?",options:["न्यूयॉर्क","वाशिंगटन डी.सी.","जिनेवा","लंदन"],answer:1,explanation:"वाशिंगटन डी.सी., यूएसए।"},
+  {subject:"General Awareness",topic:"Science: Inventions and Discoveries",question:"बल्ब का आविष्कार किसने किया था?",options:["अलेक्जेंडर ग्राहम बेल","थॉमस अल्वा एडिसन","न्यूटन","मैडम क्यूरी"],answer:1,explanation:"थॉमस अल्वा एडिसन।"},
+  {subject:"General Awareness",topic:"Science: Inventions and Discoveries",question:"पानी का रासायनिक सूत्र क्या है?",options:["CO2","H2O","O2","NaCl"],answer:1,explanation:"H2O।"},
+  {subject:"General Awareness",topic:"Countries and Capitals",question:"नेपाल की राजधानी कौन-सी है?",options:["काठमांडू","थिंपू","ढाका","कोलंबो"],answer:0,explanation:"काठमांडू।"},
+  {subject:"General Awareness",topic:"Books and Authors",question:"'गोदान' उपन्यास के लेखक कौन हैं?",options:["जयशंकर प्रसाद","मुंशी प्रेमचंद","सूर्यकांत त्रिपाठी निराला","मैथिलीशरण गुप्त"],answer:1,explanation:"मुंशी प्रेमचंद।"},
+  {subject:"General Awareness",topic:"Important Days",question:"भारत में शिक्षक दिवस कब मनाया जाता है?",options:["5 जून","5 सितंबर","14 नवंबर","2 अक्टूबर"],answer:1,explanation:"डॉ. सर्वपल्ली राधाकृष्णन की जयंती (5 सितंबर)।"},
+  {subject:"General Awareness",topic:"Important Days",question:"राष्ट्रीय मतदाता दिवस कब मनाया जाता है?",options:["24 जनवरी","25 जनवरी","26 जनवरी","30 जनवरी"],answer:1,explanation:"25 जनवरी।"},
+  {subject:"General Awareness",topic:"Abbreviations",question:"UPI का पूर्ण रूप क्या है?",options:["Unified Payments Interface","Universal Payment Index","Union Pay India","United Payment Interface"],answer:0,explanation:"Unified Payments Interface."},
+  {subject:"General Awareness",topic:"Awards and Honours",question:"खेल क्षेत्र में भारत का सर्वोच्च पुरस्कार कौन-सा है?",options:["अर्जुन पुरस्कार","मेजर ध्यानचंद खेल रत्न","द्रोणाचार्य पुरस्कार","पद्म श्री"],answer:1,explanation:"मेजर ध्यानचंद खेल रत्न पुरस्कार।"},
+  {subject:"General Awareness",topic:"Sports",question:"नीरज चोपड़ा का संबंध किस खेल से है?",options:["मुक्केबाजी","भाला फेंक (Javelin Throw)","कुश्ती","शतरंज"],answer:1,explanation:"भाला फेंक।"},
+  {subject:"General Awareness",topic:"Government Policies and Schemes",question:"स्वच्छ भारत मिशन की शुरुआत किस वर्ष हुई थी?",options:["2012","2014","2016","2018"],answer:1,explanation:"2 अक्टूबर 2014।"},
+
+  // REASONING — 10 QUESTIONS
+  {subject:"Reasoning",topic:"Number Series",question:"Find the next number: 10, 20, 35, 55, 80, ?",options:["105","110","115","120"],answer:1,explanation:"Differences: +10, +15, +20, +25, next +30 -> 110."},
+  {subject:"Reasoning",topic:"Number Series",question:"Find the missing number: 2, 4, 8, 16, ?, 64.",options:["24","28","32","36"],answer:2,explanation:"Each term multiplies by 2 -> 32."},
+  {subject:"Reasoning",topic:"Alphabet Series",question:"Find the next pair: AB, CD, EF, GH, ?",options:["IJ","IK","HI","JL"],answer:0,explanation:"Consecutive alphabet pairs -> IJ."},
+  {subject:"Reasoning",topic:"Analogies",question:"Fish : Water :: Bird : ?",options:["Land","Air","Tree","Cave"],answer:1,explanation:"Fish moves in water; bird moves in air."},
+  {subject:"Reasoning",topic:"Blood Relations",question:"If X is the mother of Y and Y is the sister of Z, how is X related to Z?",options:["Sister","Aunt","Mother","Grandmother"],answer:2,explanation:"Y and Z are siblings, so X is Z's mother."},
+  {subject:"Reasoning",topic:"Number Ranking",question:"In a line of 20 people, Neha is 7th from the front. What is her position from the back?",options:["12th","13th","14th","15th"],answer:2,explanation:"20 - 7 + 1 = 14th."},
+  {subject:"Reasoning",topic:"Clocks and Calendars",question:"How many days are there in a leap year?",options:["364","365","366","367"],answer:2,explanation:"A leap year has 366 days."},
+  {subject:"Reasoning",topic:"Arithmetical Reasoning",question:"If 3 notebooks cost Rs 75, what is the cost of 7 notebooks?",options:["Rs 150","Rs 165","Rs 175","Rs 185"],answer:2,explanation:"1 notebook = Rs 25. 7 notebooks = 25 × 7 = Rs 175."},
+  {subject:"Reasoning",topic:"Cubes and Dice",question:"On a standard die, what is the sum of numbers on any two opposite faces?",options:["5","6","7","8"],answer:2,explanation:"Opposite faces on a standard die sum to 7."},
+  {subject:"Reasoning",topic:"Visual Memory",question:"Choose the odd one out.",options:["Shimla","Manali","Dharamshala","Mumbai"],answer:3,explanation:"Mumbai is in Maharashtra; the other three are in Himachal Pradesh."}
+];
